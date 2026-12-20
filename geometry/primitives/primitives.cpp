@@ -10,8 +10,8 @@ struct Point{
 };
 
 struct LineSegment {
-    Point start_point;
-    Point end_point;
+    Point start;
+    Point end;
 };
 
 struct Angle {
@@ -25,3 +25,8 @@ struct Arc {
     Angle sweep_angle;
 };
 
+struct Capsule {
+    Point start;
+    Point end;
+    Scalar radius;
+};
