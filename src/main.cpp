@@ -1,4 +1,4 @@
-
+#include <glad/gl.h>
 #include <SDL3/SDL.h>
 
 #include <iostream>
@@ -48,6 +48,25 @@ int main()
         return 1;
     }
 
+    int version = gladLoadGL(
+    (GLADloadfunc)SDL_GL_GetProcAddress
+    );
+
+    if (version == 0)
+    {
+        std::cerr << "Failed to initialize GLAD\n";
+
+        SDL_GL_DestroyContext(gl_context);
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+
+        return 1;
+    }
+
+    std::cout << "Loaded OpenGL "
+            << GLAD_VERSION_MAJOR(version) << "."
+            << GLAD_VERSION_MINOR(version) << '\n';
+
     SDL_GL_SetSwapInterval(1);
 
     bool running = true;
@@ -70,9 +89,22 @@ int main()
             }
         }
 
-        // Rendering will go here.
+        int pixel_width = 0;
+        int pixel_height = 0;
+
+        SDL_GetWindowSizeInPixels(
+            window,
+            &pixel_width,
+            &pixel_height
+        );
+
+        glViewport(0, 0, pixel_width, pixel_height);
+
+        glClearColor(0.12f, 0.12f, 0.15f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
 
         SDL_GL_SwapWindow(window);
+
     }
 
     SDL_GL_DestroyContext(gl_context);

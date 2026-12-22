@@ -1,7 +1,13 @@
 [
 {
   "directory": "/Users/sami/workspace/C++/circular_motion/build",
-  "command": "/usr/bin/c++  -I/opt/homebrew/include -std=gnu++20 -arch arm64 -o CMakeFiles/circular_motion.dir/src/main.cpp.o -c /Users/sami/workspace/C++/circular_motion/src/main.cpp",
+  "command": "/usr/bin/cc  -I/Users/sami/workspace/C++/circular_motion/external/glad/include  -arch arm64 -o CMakeFiles/glad.dir/external/glad/src/gl.c.o -c /Users/sami/workspace/C++/circular_motion/external/glad/src/gl.c",
+  "file": "/Users/sami/workspace/C++/circular_motion/external/glad/src/gl.c",
+  "output": "CMakeFiles/glad.dir/external/glad/src/gl.c.o"
+},
+{
+  "directory": "/Users/sami/workspace/C++/circular_motion/build",
+  "command": "/usr/bin/c++  -I/Users/sami/workspace/C++/circular_motion/external/glad/include -I/opt/homebrew/include -std=gnu++20 -arch arm64 -o CMakeFiles/circular_motion.dir/src/main.cpp.o -c /Users/sami/workspace/C++/circular_motion/src/main.cpp",
   "file": "/Users/sami/workspace/C++/circular_motion/src/main.cpp",
   "output": "CMakeFiles/circular_motion.dir/src/main.cpp.o"
 }

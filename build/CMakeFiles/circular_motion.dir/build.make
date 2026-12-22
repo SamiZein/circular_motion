@@ -96,6 +96,7 @@ circular_motion_EXTERNAL_OBJECTS =
 circular_motion: CMakeFiles/circular_motion.dir/src/main.cpp.o
 circular_motion: CMakeFiles/circular_motion.dir/build.make
 circular_motion: /opt/homebrew/lib/libSDL3.0.dylib
+circular_motion: libglad.a
 circular_motion: CMakeFiles/circular_motion.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/sami/workspace/C++/circular_motion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable circular_motion"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/circular_motion.dir/link.txt --verbose=$(VERBOSE)
