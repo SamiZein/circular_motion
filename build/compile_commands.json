@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/Users/sami/workspace/C++/circular_motion/build",
+  "command": "/usr/bin/c++  -I/opt/homebrew/include -std=gnu++20 -arch arm64 -o CMakeFiles/circular_motion.dir/src/main.cpp.o -c /Users/sami/workspace/C++/circular_motion/src/main.cpp",
+  "file": "/Users/sami/workspace/C++/circular_motion/src/main.cpp",
+  "output": "CMakeFiles/circular_motion.dir/src/main.cpp.o"
+}
+]

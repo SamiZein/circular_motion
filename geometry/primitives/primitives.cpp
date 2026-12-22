@@ -30,3 +30,4 @@ struct Capsule {
     Point end;
     Scalar radius;
 };
+
