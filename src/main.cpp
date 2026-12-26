@@ -3,6 +3,126 @@
 
 #include <iostream>
 
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+#include <algorithm>
+
+std::string readTextFile(const std::string& path)
+{
+    std::ifstream file(path);
+
+    if (!file)
+    {
+        throw std::runtime_error("Could not open shader: " + path);
+    }
+
+    std::ostringstream contents;
+    contents << file.rdbuf();
+
+    return contents.str();
+}
+
+GLuint compileShader(GLenum type, const std::string& source)
+{
+    GLuint shader = glCreateShader(type);
+
+    const char* sourcePtr = source.c_str();
+    glShaderSource(shader, 1, &sourcePtr, nullptr);
+    glCompileShader(shader);
+
+    GLint success = GL_FALSE;
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
+
+    if (success != GL_TRUE)
+    {
+        GLint logLength = 0;
+        glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &logLength);
+
+        std::vector<char> log(
+            static_cast<std::size_t>(std::max(logLength, 1))
+        );
+
+        glGetShaderInfoLog(
+            shader,
+            static_cast<GLsizei>(log.size()),
+            nullptr,
+            log.data()
+        );
+
+        std::cerr << "Shader compilation failed:\n"
+                  << log.data() << '\n';
+
+        glDeleteShader(shader);
+        return 0;
+    }
+
+    return shader;
+}
+
+GLuint createShaderProgram(
+    const std::string& vertexSource,
+    const std::string& fragmentSource)
+{
+    GLuint vertexShader = compileShader(
+        GL_VERTEX_SHADER,
+        vertexSource
+    );
+
+    if (vertexShader == 0)
+        return 0;
+
+    GLuint fragmentShader = compileShader(
+        GL_FRAGMENT_SHADER,
+        fragmentSource
+    );
+
+    if (fragmentShader == 0)
+    {
+        glDeleteShader(vertexShader);
+        return 0;
+    }
+
+    GLuint program = glCreateProgram();
+
+    glAttachShader(program, vertexShader);
+    glAttachShader(program, fragmentShader);
+    glLinkProgram(program);
+
+    GLint success = GL_FALSE;
+    glGetProgramiv(program, GL_LINK_STATUS, &success);
+
+    glDeleteShader(vertexShader);
+    glDeleteShader(fragmentShader);
+
+    if (success != GL_TRUE)
+    {
+        GLint logLength = 0;
+        glGetProgramiv(program, GL_INFO_LOG_LENGTH, &logLength);
+
+        std::vector<char> log(
+            static_cast<std::size_t>(std::max(logLength, 1))
+        );
+
+        glGetProgramInfoLog(
+            program,
+            static_cast<GLsizei>(log.size()),
+            nullptr,
+            log.data()
+        );
+
+        std::cerr << "Shader linking failed:\n"
+                  << log.data() << '\n';
+
+        glDeleteProgram(program);
+        return 0;
+    }
+
+    return program;
+}
+
 int main()
 {
     if (!SDL_Init(SDL_INIT_VIDEO))
@@ -48,6 +168,9 @@ int main()
         return 1;
     }
 
+
+
+
     int version = gladLoadGL(
     (GLADloadfunc)SDL_GL_GetProcAddress
     );
@@ -62,6 +185,10 @@ int main()
 
         return 1;
     }
+
+    std::cout << "OpenGL version: "
+            << reinterpret_cast<const char*>(glGetString(GL_VERSION))
+            << '\n';
 
     std::cout << "Loaded OpenGL "
             << GLAD_VERSION_MAJOR(version) << "."
