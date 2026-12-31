@@ -1,26 +1,9 @@
-#!/bin/sh
-
+#!/bin/bash
 set -e
 
 mkdir -p build
-cd build
 
-# Compile application code.
-clang++ -std=c++20 -Wall -Wextra -Wpedantic -g \
-    -I../src \
-    -c ../src/circular_motion.cpp \
-    -o circular_motion.o
+COMPILER_FLAGS="-std=c++20 -fobjc-arc -g -O0 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-unused-parameter -Isrc"
+FRAMEWORKS="-framework Cocoa -framework QuartzCore"
 
-# Compile macOS platform code.
-clang++ -std=c++20 -Wall -Wextra -g -fobjc-arc \
-    -I../src \
-    -c ../src/platform/macos.mm \
-    -o macos.o
-
-# Link executable.
-clang++ circular_motion.o macos.o \
-    -framework AppKit \
-    -framework CoreGraphics \
-    -o circular_motion
-
-echo "Build successful!"
+clang++ $COMPILER_FLAGS src/platform/macos.mm src/circular_motion.cpp $FRAMEWORKS -o build/app
